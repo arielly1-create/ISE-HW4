@@ -15,8 +15,10 @@ public class Fighter extends MyBattleship {
     public static final int BASE_FIGHTER_COST = 2500;
     private static final int COST_PER_SPEED = 1000;
 
-    // You may change the type of the parameter crewMembers to Set<? extends CrewMember>
-    public Fighter(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
+    // You may change the type of the parameter crewMembers to Set<? extends
+    // CrewMember>
+    public Fighter(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers,
+            List<Weapon> weapons) {
         super(name, commissionYear, maximalSpeed, crewMembers, weapons);
     }
 

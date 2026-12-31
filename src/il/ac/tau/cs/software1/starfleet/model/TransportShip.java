@@ -15,10 +15,11 @@ public class TransportShip extends MySpaceship {
     private static final int COST_PER_MEGATON_CARGO = 5;
     private static final int COST_PER_PASSENEGER = 3;
 
-    private int cargoCapacity; //In megaton
+    private int cargoCapacity; // In megaton
     private int passengerCapacity;
 
-    public TransportShip(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
+    public TransportShip(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers,
+            int cargoCapacity, int passengerCapacity) {
         super(name, commissionYear, maximalSpeed, crewMembers);
         this.cargoCapacity = cargoCapacity;
         this.passengerCapacity = passengerCapacity;
@@ -26,7 +27,8 @@ public class TransportShip extends MySpaceship {
 
     @Override
     public int getAnnualMaintenanceCost() {
-        return BASE_TRANSPORTSHIP_COST + COST_PER_MEGATON_CARGO * cargoCapacity + COST_PER_PASSENEGER * passengerCapacity;
+        return BASE_TRANSPORTSHIP_COST + COST_PER_MEGATON_CARGO * cargoCapacity
+                + COST_PER_PASSENEGER * passengerCapacity;
     }
 
     // How many passengers the ship can carry
@@ -43,8 +45,8 @@ public class TransportShip extends MySpaceship {
         StringBuilder sb = new StringBuilder(super.toString());
         String sep = System.lineSeparator();
 
-        sb.append(sep).append("\tCargoCapacity: ").append(cargoCapacity);
-        sb.append(sep).append("\tPassengerCapacity: ").append(passengerCapacity);
+        sb.append(sep).append("\tCargoCapacity=").append(cargoCapacity);
+        sb.append(sep).append("\tPassengerCapacity=").append(passengerCapacity);
 
         return sb.toString();
     }

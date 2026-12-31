@@ -18,7 +18,8 @@ public class Bomber extends MyBattleship {
 
     private int numberOfTechnicians;
 
-    public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons, int numberOfTechnicians) {
+    public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers,
+            List<Weapon> weapons, int numberOfTechnicians) {
         super(name, commissionYear, maximalSpeed, crewMembers, weapons);
 
         if (numberOfTechnicians < MIN_TECHNICIANS || numberOfTechnicians > MAX_TECHNICIANS) {

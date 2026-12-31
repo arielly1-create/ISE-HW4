@@ -84,12 +84,12 @@ public abstract class MySpaceship implements Spaceship {
         String sep = System.lineSeparator();
 
         sb.append(getClass().getSimpleName()).append(sep);
-        sb.append("\tName: ").append(getName()).append(sep);
-        sb.append("\tCommissionYear: ").append(getCommissionYear()).append(sep);
-        sb.append("\tMaximalSpeed: ").append(getMaximalSpeed()).append(sep);
-        sb.append("\tFirePower: ").append(getFirePower()).append(sep);
-        sb.append("\tAnnualMaintenanceCost: ").append(getAnnualMaintenanceCost()).append(sep);
-        sb.append("\tCrewMembers: ").append(getCrewMembers().size());
+        sb.append("\tName=").append(getName()).append(sep);
+        sb.append("\tCommissionYear=").append(getCommissionYear()).append(sep);
+        sb.append("\tMaximalSpeed=").append(getMaximalSpeed()).append(sep);
+        sb.append("\tFirePower=").append(getFirePower()).append(sep);
+        sb.append("\tCrewMembers=").append(getCrewMembers().size()).append(sep);
+        sb.append("\tAnnualMaintenanceCost=").append(getAnnualMaintenanceCost());
 
         return sb.toString();
     }

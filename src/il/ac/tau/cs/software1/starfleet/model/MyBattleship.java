@@ -7,7 +7,8 @@ public abstract class MyBattleship extends MySpaceship {
 
     protected List<Weapon> weapon;
 
-    public MyBattleship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
+    public MyBattleship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers,
+            List<Weapon> weapons) {
         super(name, commissionYear, maximalSpeed, crewMembers);
         this.weapon = weapons;
     }

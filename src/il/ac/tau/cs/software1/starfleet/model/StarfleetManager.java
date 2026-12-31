@@ -87,8 +87,9 @@ public class StarfleetManager {
     }
 
     /*
-	 * Returns the total number of crew-members serving on board of the given fleet's ships.
-	 * This method is given to you as an example. Do not change it.
+     * Returns the total number of crew-members serving on board of the given
+     * fleet's ships.
+     * This method is given to you as an example. Do not change it.
      */
     public static int getTotalNumberOfFleetCrewMembers(Collection<Spaceship> fleet) {
         int numberOfCrewMembers = 0;
@@ -100,8 +101,9 @@ public class StarfleetManager {
     }
 
     /*
-	 * Returns the average age of all officers serving on board of the given fleet's ships.
-	 * This method is given to you as well, but it has a bug: see Question 10.
+     * Returns the average age of all officers serving on board of the given fleet's
+     * ships.
+     * This method is given to you as well, but it has a bug: see Question 10.
      */
     public static float getAverageAgeOfFleetOfficers(Collection<Spaceship> fleet) {
         int sumOfAges = 0;
@@ -118,8 +120,9 @@ public class StarfleetManager {
     }
 
     /*
-	 * Returns a map mapping the highest ranking officer on each ship (as keys), to his ship (as values).
-	 * Ships that have no officers are ignored.
+     * Returns a map mapping the highest ranking officer on each ship (as keys), to
+     * his ship (as values).
+     * Ships that have no officers are ignored.
      */
     public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
         if (fleet == null) {
@@ -149,10 +152,13 @@ public class StarfleetManager {
     }
 
     /*
-	 * Returns a List of entries representing ranks and their occurrences.
-	 * Each entry represents a pair composed of an officer rank, and the number of its occurrences among starfleet personnel.
-	 * The returned list is sorted ascendingly based on the number of occurrences, and ranks with the same
-	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
+     * Returns a List of entries representing ranks and their occurrences.
+     * Each entry represents a pair composed of an officer rank, and the number of
+     * its occurrences among starfleet personnel.
+     * The returned list is sorted ascendingly based on the number of occurrences,
+     * and ranks with the same
+     * number of occurrences are sorted ascendingly by rank. Ranks that no officer
+     * has are not included.
      */
     public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
         if (fleet == null) {
@@ -174,9 +180,9 @@ public class StarfleetManager {
             }
         }
 
-        Comparator<Map.Entry<OfficerRank, Integer>> comparator
-                = Comparator.comparingInt(Map.Entry<OfficerRank, Integer>::getValue)
-                        .thenComparing(Map.Entry::getKey);
+        Comparator<Map.Entry<OfficerRank, Integer>> comparator = Comparator
+                .comparingInt(Map.Entry<OfficerRank, Integer>::getValue)
+                .thenComparing(Map.Entry::getKey);
 
         return rankCounts.entrySet().stream().sorted(comparator).collect(Collectors.toList());
     }
