@@ -5,6 +5,9 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
+import il.ac.tau.cs.software1.starfleet.model.CrewMember;
+import il.ac.tau.cs.software1.starfleet.model.Cylon;
+import il.ac.tau.cs.software1.starfleet.model.Officer;
 import il.ac.tau.cs.software1.starfleet.model.Spaceship;
 
 /*
@@ -13,7 +16,8 @@ import il.ac.tau.cs.software1.starfleet.model.Spaceship;
  */
 public class ShipsTableModel extends AbstractTableModel {
 
-	// The classes of Swing can be saved to files; this line only prevents a compiler warning
+	// The classes of Swing can be saved to files; this line only prevents a
+	// compiler warning
 	private static final long serialVersionUID = 1L;
 
 	private static final String[] COLUMN_NAMES = {
@@ -49,7 +53,8 @@ public class ShipsTableModel extends AbstractTableModel {
 		return COLUMN_NAMES[column];
 	}
 
-	// The class of the values of a column: the table uses it to align and to sort the column
+	// The class of the values of a column: the table uses it to align and to sort
+	// the column
 	@Override
 	public Class<?> getColumnClass(int column) {
 		return COLUMN_CLASSES[column];
@@ -58,15 +63,34 @@ public class ShipsTableModel extends AbstractTableModel {
 	// Returns the number of rows of the table
 	@Override
 	public int getRowCount() {
-		// TODO (Question 12): implement
-		return 0;
+		return ships.size();
+
 	}
 
-	// Returns the value that the table shows in the given row and column. The columns are
-	// described by COLUMN_NAMES, and the value of a column is of the class in COLUMN_CLASSES.
+	// Returns the value that the table shows in the given row and column. The
+	// columns are
+	// described by COLUMN_NAMES, and the value of a column is of the class in
+	// COLUMN_CLASSES.
 	@Override
 	public Object getValueAt(int row, int column) {
-		// TODO (Question 12): implement
-		return null;
+		Spaceship ship = ships.get(row);
+		switch (column) {
+			case 0:
+				return ship.getName();
+			case 1:
+				return ship.getClass().getSimpleName();
+			case 2:
+				return ship.getCommissionYear();
+			case 3:
+				return ship.getMaximalSpeed();
+			case 4:
+				return ship.getFirePower();
+			case 5:
+				return ship.getCrewMembers().size();
+			case 6:
+				return ship.getAnnualMaintenanceCost();
+			default:
+				return "";
+		}
 	}
 }
