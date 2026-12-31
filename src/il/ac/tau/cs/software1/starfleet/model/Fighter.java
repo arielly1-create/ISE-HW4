@@ -10,52 +10,20 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class Fighter implements Spaceship {
+public class Fighter extends MyBattleship {
 
-	// You may change the type of the parameter crewMembers to Set<? extends CrewMember>
-	public Fighter(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
-		// TODO (Question 2): implement
-	}
+    public static final int BASE_FIGHTER_COST = 2500;
+    private static final int COST_PER_SPEED = 1000;
 
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
+    // You may change the type of the parameter crewMembers to Set<? extends CrewMember>
+    public Fighter(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
+        super(name, commissionYear, maximalSpeed, crewMembers, weapons);
+    }
 
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
-	@Override
-	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	// The weapons that are installed on the ship
-	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
-	}
+    @Override
+    public int getAnnualMaintenanceCost() {
+        int weponsCost = super.WeaponsCost();
+        int engineCost = (int) (COST_PER_SPEED * maximalSpeed);
+        return BASE_FIGHTER_COST + weponsCost + engineCost;
+    }
 }
