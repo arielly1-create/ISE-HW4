@@ -3,6 +3,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -154,8 +155,30 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
      */
     public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-        // TODO (Question 9): implement
-        return null;
+        if (fleet == null) {
+            return Collections.emptyList();
+        }
+
+        Map<OfficerRank, Integer> rankCounts = new EnumMap<>(OfficerRank.class);
+        for (Spaceship ship : fleet) {
+            if (ship == null || ship.getCrewMembers() == null) {
+                continue;
+            }
+            for (CrewMember member : ship.getCrewMembers()) {
+                if (member instanceof Officer officer) {
+                    OfficerRank rank = officer.getRank();
+                    if (rank != null) {
+                        rankCounts.merge(rank, 1, Integer::sum);
+                    }
+                }
+            }
+        }
+
+        Comparator<Map.Entry<OfficerRank, Integer>> comparator
+                = Comparator.comparingInt(Map.Entry<OfficerRank, Integer>::getValue)
+                        .thenComparing(Map.Entry::getKey);
+
+        return rankCounts.entrySet().stream().sorted(comparator).collect(Collectors.toList());
     }
 
 }
