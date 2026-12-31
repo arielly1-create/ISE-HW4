@@ -43,9 +43,6 @@ public class StarfleetManager {
 
         Map<String, Integer> counts = new HashMap<>();
         for (Spaceship ship : fleet) {
-            if (ship == null) {
-                continue;
-            }
             String className = ship.getClass().getSimpleName();
             counts.merge(className, 1, Integer::sum);
         }
@@ -57,9 +54,11 @@ public class StarfleetManager {
      * of maintenance costs of all the fleet's ships)
      */
     public static int getTotalMaintenanceCost(Collection<Spaceship> fleet) {
-        // TODO (Question 6): implement
-        return 0;
+        if (fleet == null) {
+            return 0;
+        }
 
+        return fleet.stream().mapToInt(Spaceship::getAnnualMaintenanceCost).sum();
     }
 
     /**
