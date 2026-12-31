@@ -17,6 +17,14 @@ public abstract class MyBattleship extends MySpaceship {
         return BUILTIN_FIRE_POWER + weapon.stream().mapToInt(Weapon::getFirePower).sum();
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder(super.toString());
+        sb.append(System.lineSeparator()).append("\tWeaponArray=").append(weapon);
+
+        return sb.toString();
+    }
+
     public List<Weapon> getWeapon() {
         return List.copyOf(weapon);
     }

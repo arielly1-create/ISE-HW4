@@ -40,4 +40,12 @@ public class Bomber extends MyBattleship {
         return BASE_BOMBER_COST + discountedWeaponsCost;
 
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder(super.toString());
+        sb.append(System.lineSeparator()).append("\tNumberOfTechnicians=").append(numberOfTechnicians);
+        return sb.toString();
+    }
+
 }

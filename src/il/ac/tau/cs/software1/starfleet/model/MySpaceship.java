@@ -52,4 +52,45 @@ public abstract class MySpaceship implements Spaceship {
     public Set<? extends CrewMember> getCrewMembers() {
         return Set.copyOf(crewMembers);
     }
+
+    @Override
+    public int hashCode() {
+        if (name == null) {
+            return 0;
+        }
+
+        return name.hashCode();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof MySpaceship) || name == null) {
+            return false;
+        }
+
+        MySpaceship that = (MySpaceship) obj;
+        if (that.name == null) {
+            return false;
+        }
+        return name.equals(that.name);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        String sep = System.lineSeparator();
+
+        sb.append(getClass().getSimpleName()).append(sep);
+        sb.append("\tName: ").append(getName()).append(sep);
+        sb.append("\tCommissionYear: ").append(getCommissionYear()).append(sep);
+        sb.append("\tMaximalSpeed: ").append(getMaximalSpeed()).append(sep);
+        sb.append("\tFirePower: ").append(getFirePower()).append(sep);
+        sb.append("\tAnnualMaintenanceCost: ").append(getAnnualMaintenanceCost()).append(sep);
+        sb.append("\tCrewMembers: ").append(getCrewMembers().size());
+
+        return sb.toString();
+    }
 }
