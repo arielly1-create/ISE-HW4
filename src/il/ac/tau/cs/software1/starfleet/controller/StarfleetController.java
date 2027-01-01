@@ -1,6 +1,8 @@
 package il.ac.tau.cs.software1.starfleet.controller;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import il.ac.tau.cs.software1.starfleet.StarfleetReport;
 import il.ac.tau.cs.software1.starfleet.model.*;
@@ -15,6 +17,10 @@ import il.ac.tau.cs.software1.starfleet.view.*;
  */
 public class StarfleetController {
 
+	private static final String SHIP_MUST_HAVE_NAME_ERR_MSG = "A ship must have a name";
+	private static final String SHIP_ALREADY_IN_FLEET_ERR_MSG = "The fleet already has a ship named ";
+	private static final String NO_SHIP_SELECTED_ERR_MSG = "No ship is selected";
+
 	private Fleet fleet;
 	private StarfleetView view;
 
@@ -25,7 +31,9 @@ public class StarfleetController {
 		fleet.addListener(this::refresh);
 		refresh();
 
-		// TODO (Question 14): set the three callbacks of the view
+		view.setCommissionCallback((shipForm) -> commission(shipForm));
+		view.setDecommissionCallback((shipForm) -> decommission(shipForm));
+		view.setReportCallback(() -> report());
 	}
 
 	// Shows the current state of the fleet in the view: the ships, and the status
@@ -40,16 +48,30 @@ public class StarfleetController {
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
+		if (form.name.isEmpty()) {
+			view.showError(SHIP_MUST_HAVE_NAME_ERR_MSG);
+			return;
+		}
+
+		Spaceship spaceship = ShipFactory.create(form);
+		if (!fleet.add(spaceship)) {
+			view.showError(SHIP_ALREADY_IN_FLEET_ERR_MSG + spaceship.getName());
+		}
 	}
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
+		if (ship == null) {
+			view.showError(NO_SHIP_SELECTED_ERR_MSG);
+			return;
+		}
+
+		fleet.remove(ship);
 	}
 
 	// The user asked for the official fleet report
 	public void report() {
-		// TODO (Question 14): implement
+		String report = StarfleetReport.create(fleet.getShips());
+		view.showReport(report);
 	}
 }
